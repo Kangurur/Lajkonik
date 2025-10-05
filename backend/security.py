@@ -5,7 +5,7 @@ from typing import Optional, Dict, List, Tuple
 from datetime import datetime
 from enum import Enum
 from dataclasses import dataclass
-from tracker import get_device_location
+from backend.tracker import get_device_location
 
 
 @dataclass
