@@ -1,5 +1,12 @@
 # 🚍 LAJKONIK - Community-Driven Public Transport Delay Management System
+
 ## HackYeah Journey Radar Project!
+
+<div align="center">
+  <img src="screenshoots/ss1.png" width="45%" alt="Screenshot 1" />
+  <img src="screenshoots/ss2.png" width="45%" alt="Screenshot 2" />
+</div>
+
 <div align="center">
 
 ![Communet Logo](https://img.shields.io/badge/Communet-Transport%20Intelligence-blue?style=for-the-badge)
@@ -8,7 +15,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-
+[![React Native](https://img.shields.io/badge/React%20Native-61DAFB?style=flat&logo=react&logoColor=black)](https://reactnative.dev/)
 
 [Features](#-key-features) • [Demo](#-demo) • [Installation](#-installation) • [API Documentation](#-api-documentation)
 
@@ -23,6 +30,7 @@
 ### 🎯 The Problem We Solve
 
 Public transport systems face a critical communication gap:
+
 - **Fragmented Information**: Rail and bus services lack integrated data exchange
 - **Delayed Notifications**: Official delay announcements often come too late
 - **Inefficient Communication**: Passengers have no reliable way to report or receive real-time disruptions
@@ -31,6 +39,7 @@ Public transport systems face a critical communication gap:
 ### 💡 Our Solution
 
 Communet bridges this gap through:
+
 1. **Community-Driven Intelligence**: Passengers report delays in real-time
 2. **Predictive Analytics**: ML-based prediction of future disruptions based on historical patterns
 3. **Dynamic Route Optimization**: Modified Dijkstra's algorithm that accounts for delays, walking distances, and transfer times
@@ -41,18 +50,21 @@ Communet bridges this gap through:
 ## ✨ Key Features
 
 ### 🎤 User-Reported Disruptions
+
 - **Real-time reporting** of delays, accidents, and service issues
 - **Gamification system** with reputation points rewarding helpful contributions
 - **Verification mechanisms** to ensure report accuracy and prevent spam
 - Multiple delay categories: Traffic Jams, Road Accidents, Severe Weather, Vehicle Issues
 
 ### 🔮 Predictive Delay Analysis
+
 - **Machine learning algorithms** analyze historical delay patterns
 - **Real-time delay propagation** across connected routes
 - **Risk assessment** for route segments
 - Integration of both vehicle-specific and route-specific delay data
 
 ### 🗺️ Intelligent Route Planning
+
 - **Modified Dijkstra's algorithm** optimized for public transport
 - Considers:
   - Real-time timetables and vehicle positions
@@ -68,6 +80,7 @@ Communet bridges this gap through:
   - Walking distance calculations
 
 ### 🚀 RESTful API
+
 - **FastAPI-powered** backend for high performance
 - **Unix timestamp-based** scheduling for universal compatibility
 - Detailed route responses with:
@@ -78,6 +91,7 @@ Communet bridges this gap through:
   - Summary statistics (duration, transfers, delays)
 
 ### 📍 Interactive Maps & Navigation
+
 - Real-time disruption visualization on routes
 - Optimal connection planning with multiple alternatives
 - Detailed route geometry for accurate map rendering
@@ -127,23 +141,27 @@ communet/
 ### Setup
 
 1. **Clone the repository**
+
 ```bash
 git clone https://github.com/karolpeszek/communet.git
 cd communet
 ```
 
 2. **Create virtual environment** (recommended)
+
 ```bash
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
 
 3. **Install dependencies**
+
 ```bash
 pip install fastapi uvicorn pydantic
 ```
 
 4. **Run the application**
+
 ```bash
 uvicorn main:app --reload
 ```
@@ -153,11 +171,13 @@ uvicorn main:app --reload
 ## 📚 API Documentation
 
 #### 1. Plan Route
+
 **`GET /api/v1/plan_route`**
 
 Find the optimal public transport route between two points.
 
 **Query Parameters:**
+
 - `start_lat` (float): Starting latitude (-90 to 90)
 - `start_lon` (float): Starting longitude (-180 to 180)
 - `end_lat` (float): Destination latitude (-90 to 90)
@@ -165,11 +185,13 @@ Find the optimal public transport route between two points.
 - `timestamp` (int): Departure time as Unix timestamp (seconds)
 
 **Example Request:**
+
 ```bash
 curl "http://localhost:8000/api/v1/plan_route?start_lat=50.063&start_lon=19.938&end_lat=50.067&end_lon=19.990&timestamp=1705320600"
 ```
 
 **Response Structure:**
+
 ```json
 {
   "success": true,
@@ -216,11 +238,13 @@ curl "http://localhost:8000/api/v1/plan_route?start_lat=50.063&start_lon=19.938&
 ```
 
 #### 2. Report Delay
+
 **`POST /api/v1/delay/report`**
 
 Report a delay on a specific route segment.
 
 **Request Body:**
+
 ```json
 {
   "vehicle_uuid": "uuid-string",
@@ -231,6 +255,7 @@ Report a delay on a specific route segment.
 ```
 
 **Delay Reasons:**
+
 - `TRAFFIC_JAM`: Heavy traffic causing delays
 - `ROAD_ACCIDENT`: Accident blocking the route
 - `SEVERE_WEATHER`: Weather-related disruptions
@@ -239,6 +264,7 @@ Report a delay on a specific route segment.
 ### Interactive API Documentation
 
 Once the server is running, visit:
+
 - **Swagger UI**: `http://localhost:8000/docs`
 - **ReDoc**: `http://localhost:8000/redoc`
 
@@ -253,16 +279,19 @@ Our routing algorithm extends the classic Dijkstra's shortest path algorithm wit
 **Key Innovations:**
 
 1. **Time-Dependent Edges**: Unlike traditional graphs, our edges have time-dependent costs based on:
+
    - Scheduled departure times
    - Current delays (vehicle and route-specific)
    - Waiting time until next departure
 
 2. **Multi-Modal Transport**: Seamlessly combines:
+
    - Public transport segments (trams, buses, trains)
    - Walking segments (up to 800m between stops)
    - Transfer penalties
 
 3. **Delay Integration**: Real-time delay data affects:
+
    - Edge costs (travel time increases)
    - Route feasibility (missed connections)
    - Alternative route suggestions
@@ -274,6 +303,7 @@ Our routing algorithm extends the classic Dijkstra's shortest path algorithm wit
    - Walking distance threshold for practicality
 
 **Complexity:**
+
 - Time: O((E + V) log V) where V = stops, E = possible connections
 - Space: O(V) for tracking best times to each stop
 
@@ -282,18 +312,21 @@ Our routing algorithm extends the classic Dijkstra's shortest path algorithm wit
 ## 🎨 Use Cases
 
 ### For Passengers
+
 - Plan journeys with real-time delay awareness
 - Receive alternative routes when disruptions occur
 - Contribute to community knowledge by reporting issues
 - Earn reputation points for helpful reports
 
 ### For Transport Operators
+
 - Gain real-time insights from passenger reports
 - Identify problematic routes and patterns
 - Integrate with existing dispatcher systems via API
 - Improve service quality based on community feedback
 
 ### For Urban Planners
+
 - Analyze delay patterns across the network
 - Identify infrastructure bottlenecks
 - Evaluate impact of route changes
@@ -306,27 +339,32 @@ Our routing algorithm extends the classic Dijkstra's shortest path algorithm wit
 ### Core Entities
 
 **User**
+
 - UUID, name, surname
 - Geographic location
 - Reputation score (gamification)
 
 **Vehicle**
+
 - License plate, type (Tram/Bus/Train)
 - Capacity, owner information
 - Current delay status
 
 **Stop**
+
 - Coordinates (latitude/longitude)
 - Short and long names
 - Zone ID for fare calculation
 - Supported vehicle types
 
 **Trip**
+
 - Route information (line number, destination)
 - Scheduled timestamps for each stop
 - Associated vehicles
 
 **Delay**
+
 - Time delay (seconds)
 - Reason category
 - Affected segment or vehicle
@@ -336,11 +374,13 @@ Our routing algorithm extends the classic Dijkstra's shortest path algorithm wit
 ## 🔒 Security & Verification
 
 ### User Reputation System
+
 - Points awarded for verified, helpful reports
 - Penalties for false or spam reports
 - Reputation impacts report weight in delay calculations
 
 ### Report Verification
+
 - Cross-validation with multiple user reports
 - Automated anomaly detection
 - Time-decay for outdated information
@@ -365,7 +405,6 @@ Our routing algorithm extends the classic Dijkstra's shortest path algorithm wit
 - **Team Mebers**: Michał Zagajewski, Adam Sulik, Filip Manijak, Hubert Jastrzębski, Oliwier Polak, Karol Peszek
 
 ---
-
 
 <div align="center">
 
